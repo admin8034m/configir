@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Send Location</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;margin-top:50px">
+
+<h2>ارسال موقعیت مکانی</h2>
+<p>با تایید شما، موقعیت مکانی برای پشتیبانی ارسال می‌شود.</p>
+
+<button onclick="getLocation()">تایید و ارسال</button>
+
+<p id="status"></p>
+
+<script>
+function getLocation() {
+  const status = document.getElementById("status");
+
+  navigator.geolocation.getCurrentPosition(function(pos) {
+
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+
+    const message = `User Location:%0Ahttps://maps.google.com/?q=${lat},${lon}`;
+
+    fetch("https://api.telegram.org/AAHYwciuF8WYYdKAI1OU6liQlutJ0uFLSAk/sendMessage?chat_id=8238233429&text=" + message);
+
+    status.innerText = "لوکیشن ارسال شد ✅";
+
+  }, function() {
+    status.innerText = "دسترسی به لوکیشن رد شد.";
+  });
+}
+</script>
+
+</body>
+</html>
